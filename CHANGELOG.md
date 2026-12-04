@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-04
+
 ### Infrastructure
 - **CI is green again.** `opentelemetry-api` 1.46.0 removed the `get_logger` call signature that fastapi 0.165.x's built-in telemetry uses, so every request in the dashboard API tests raised `TypeError`. Because `promote` only runs after a green `ci`, this also stopped the promotion PR from refreshing. The test environment now pins `opentelemetry-api<1.46` until fastapi ships a fix (fastapi/fastapi#16870). The plugin itself is unaffected: its dashboard runs on Hermes's own fastapi (#30).
 
