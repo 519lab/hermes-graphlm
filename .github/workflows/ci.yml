@@ -18,9 +18,12 @@ jobs:
         run: |
           uv venv .venv --python 3.12
           # Same graphlm constraint as pyproject.toml [project].dependencies — keep them in step.
+          # opentelemetry-api<1.46: fastapi 0.165.x's telemetry calls the get_logger signature that 1.46 removed
+          # (fastapi/fastapi#16870, this repo's #30). Same pin as pyproject.toml's dev group; drop both together.
           uv pip install --python .venv/bin/python \
             "graphlm[all]>=0.7,<0.8" \
-            "pytest>=8,<10" "pytest-cov>=5,<8" "pyyaml>=6,<7" "fastapi>=0.110,<1" "starlette>=1.2,<2" "httpx2>=2,<3"
+            "pytest>=8,<10" "pytest-cov>=5,<8" "pyyaml>=6,<7" "fastapi>=0.110,<1" "starlette>=1.2,<2" "httpx2>=2,<3" \
+            "opentelemetry-api<1.46"
       - name: Tests
         run: .venv/bin/python -m pytest tests --cov=. --cov-config=pyproject.toml --cov-report=term-missing --cov-fail-under=90
       - uses: actions/setup-node@v7
