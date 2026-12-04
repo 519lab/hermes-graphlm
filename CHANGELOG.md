@@ -5,6 +5,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- **The plugin reports its real version again.** The 0.1.2 release was tagged with `pyproject.toml`, `plugin.yaml` and `dashboard/manifest.json` still at 0.1.1, so the plugin declared the wrong version. These files are now set by the release itself (see Infrastructure).
+
+### Infrastructure
+- **Releases roll themselves.** After CI passes on `develop`, the shared `version` workflow (ggrace519/.github v2.1.0) opens a `chore(release): roll changelog into X.Y.Z` pull request. It moves the `[Unreleased]` entries into the next version and sets that version in `pyproject.toml`, `plugin.yaml` and `dashboard/manifest.json` in the same commit. Merging it opens the promotion pull request. A `develop` with no new changelog entries, such as one with only Dependabot bumps, no longer opens a promotion pull request that cannot pass its `release` check (#33). Pull requests into `develop` get a dry-run preview of the next version.
+
 ## [0.1.2] - 2026-12-04
 
 ### Infrastructure
