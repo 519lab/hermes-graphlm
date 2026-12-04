@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-04
+
 ### Fixed
 - **The plugin reports its real version again.** The 0.1.2 release was tagged with `pyproject.toml`, `plugin.yaml` and `dashboard/manifest.json` still at 0.1.1, so the plugin declared the wrong version. These files are now set by the release itself (see Infrastructure).
 
