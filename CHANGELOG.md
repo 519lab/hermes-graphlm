@@ -5,6 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-20
+
+### Dependencies
+- Update opentelemetry-api requirement (0f99b7b)
+
 ## [0.1.3] - 2026-12-04
 
 ### Fixed
