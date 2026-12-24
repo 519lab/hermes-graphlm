@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-24
+
 ### Infrastructure
 - The test environment no longer pins `opentelemetry-api`. The pin worked around a fastapi 0.165.x incompatibility, and the tests pass with current fastapi (0.168.4) and `opentelemetry-api` 1.46.2 (#32).
 
